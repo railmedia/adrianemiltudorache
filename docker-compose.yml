@@ -54,10 +54,10 @@ services:
       - "traefik.http.routers.adrianemiltudorache-redirect.rule=Host(`${APP_DOMAIN}`)"
       - "traefik.http.routers.adrianemiltudorache-redirect.entrypoints=websecure"
       - "traefik.http.routers.adrianemiltudorache-redirect.tls.certresolver=le"
-      - "traefik.http.routers.adrianemiltudorache-redirect.middlewares=redirect-to-www"
-      - "traefik.http.middlewares.redirect-to-www.redirectregex.regex=^https://adrianemiltudorache\\.dev/(.*)"
-      - "traefik.http.middlewares.redirect-to-www.redirectregex.replacement=https://www.adrianemiltudorache.dev/$${1}"
-      - "traefik.http.middlewares.redirect-to-www.redirectregex.permanent=true" 
+      - "traefik.http.routers.adrianemiltudorache-redirect.middlewares=redirect-to-www-adrianemil"
+      - "traefik.http.middlewares.redirect-to-www-adrianemil.redirectregex.regex=^https://adrianemiltudorache\\.dev/(.*)"
+      - "traefik.http.middlewares.redirect-to-www-adrianemil.redirectregex.replacement=https://www.adrianemiltudorache.dev/$${1}"
+      - "traefik.http.middlewares.redirect-to-www-adrianemil.redirectregex.permanent=true"
     networks:
       - app_network
       - proxy
